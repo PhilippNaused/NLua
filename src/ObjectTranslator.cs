@@ -986,14 +986,14 @@ namespace NLua
             int newTop = luaState.GetTop();
 
             if (oldTop == newTop)
-                return new object[0];
+                return Array.Empty<object>();
 
-            var returnValues = new List<object>();
-            for (int i = oldTop + 1; i <= newTop; i++)
-                returnValues.Add(GetObject(luaState, i));
+            var returnValues = new object[newTop - oldTop];
+            for (int i = 0; i < newTop - oldTop; i++)
+                returnValues[i] = GetObject(luaState, oldTop + 1 + i);
 
             luaState.SetTop(oldTop);
-            return returnValues.ToArray();
+            return returnValues;
         }
 
         /*
@@ -1006,24 +1006,24 @@ namespace NLua
             int newTop = luaState.GetTop();
 
             if (oldTop == newTop)
-                return new object[0];
+                return Array.Empty<object>();
 
             int iTypes;
-            var returnValues = new List<object>();
+            var returnValues = new object[newTop - oldTop];
 
             if (popTypes[0] == typeof(void))
                 iTypes = 1;
             else
                 iTypes = 0;
 
-            for (int i = oldTop + 1; i <= newTop; i++)
+            for (int i = 0; i < newTop - oldTop; i++)
             {
-                returnValues.Add(GetAsType(luaState, i, popTypes[iTypes]));
+                returnValues[i] = GetAsType(luaState, oldTop + 1 + i, popTypes[iTypes]);
                 iTypes++;
             }
 
             luaState.SetTop(oldTop);
-            return returnValues.ToArray();
+            return returnValues;
         }
 
         // The following line doesn't work for remoting proxies - they always return a match for 'is'
@@ -1220,7 +1220,7 @@ namespace NLua
 
         void CleanFinalizedReferences(LuaState state)
         {
-            if (finalizedReferences.Count == 0)
+            if (finalizedReferences.IsEmpty)
                 return;
 
             int reference;

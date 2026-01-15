@@ -1557,7 +1557,8 @@ namespace NLua
                 }  // Type does not match, ignore if the parameter is optional
 
                 ExtractValue extractValue;
-                if (IsParamsArray(luaState, nLuaParams, currentLuaParam, currentNetParam, out extractValue))
+                var isLast = currentNetParam.Position == paramInfo.Length - 1; // only last parameter can be params array
+                if (isLast && IsParamsArray(luaState, nLuaParams, currentLuaParam, currentNetParam, out extractValue))
                 {
                     int count = (nLuaParams - currentLuaParam) + 1;
                     Type paramArrayType = currentNetParam.ParameterType.GetElementType();
@@ -1639,7 +1640,7 @@ namespace NLua
         {
             extractValue = null;
 
-            if (!currentNetParam.GetCustomAttributes(typeof(ParamArrayAttribute), false).Any())
+            if (currentNetParam.GetCustomAttributes(typeof(ParamArrayAttribute), false).Length == 0)
                 return false;
 
             bool isParamArray = nLuaParams < currentLuaParam;

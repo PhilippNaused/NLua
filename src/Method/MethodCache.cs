@@ -8,9 +8,9 @@ namespace NLua.Method
     {
         public MethodCache()
         {
-            args = new object[0];
-            argTypes = new MethodArgs[0];
-            outList = new int[0];
+            args = Array.Empty<object>();
+            argTypes = Array.Empty<MethodArgs>();
+            outList = Array.Empty<int>();
         }
         private MethodBase _cachedMethod;
 

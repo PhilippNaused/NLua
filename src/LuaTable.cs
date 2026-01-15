@@ -84,7 +84,7 @@ namespace NLua
             {
                 Lua lua;
                 if (!TryGet(out lua))
-                    return new object[0];
+                    return Array.Empty<object>();
 
                 return lua.GetTableDict(this).Values;
             }

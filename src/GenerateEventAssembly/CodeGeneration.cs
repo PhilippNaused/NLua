@@ -369,7 +369,7 @@ namespace NLua
 
             // Generates an implementation of the luaInterfaceGetLuaTable method
             var returnTableMethod = myType.DefineMethod("LuaInterfaceGetLuaTable",
-                MethodAttributes.Public | MethodAttributes.HideBySig | MethodAttributes.Virtual, typeof(LuaTable), new Type[0]);
+                MethodAttributes.Public | MethodAttributes.HideBySig | MethodAttributes.Virtual, typeof(LuaTable), Array.Empty<Type>());
             myType.DefineMethodOverride(returnTableMethod, typeof(ILuaGeneratedType).GetMethod("LuaInterfaceGetLuaTable"));
             generator = returnTableMethod.GetILGenerator();
             generator.Emit(OpCodes.Ldfld, luaTableField);
